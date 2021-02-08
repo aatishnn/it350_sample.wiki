@@ -201,7 +201,7 @@ When we were creating an article with the following data:
 ```json
 {
   "title": "Hello Universe",
-  "content": "Universe tried calling you but it wen't to voicemail",
+  "content": "Universe tried calling you but it went to voicemail",
   "userid": 1,
   "ispublished": true,
   "createdat": "2021-02-02T15:20:26",
@@ -252,7 +252,7 @@ Now, all we have to do to create a new article is pass the following data:
 ```json
 {
   "title": "Hello Universe",
-  "content": "Universe tried calling you but it wen't to voicemail",
+  "content": "Universe tried calling you but it went to voicemail",
   "userid": 1,
   "ispublished": true
 }
