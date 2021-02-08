@@ -158,10 +158,10 @@ Your REST API should be running at http://localhost:8000 .
 - If you have a table named `xyz`, it is available as a RESTful API at `http://localhost:8000/xyz`. For example, we have a table named `articles`, we get the following auto-generated APIs:
 
 - GET http://localhost:8000/articles (same as SELECT \* FROM articles)
-- GET http://localhost:8000/articles?id=eq.1 (same as SELECT \* FROM articles WHERE id=1)
+- GET http://localhost:8000/articles?articleid=eq.1 (same as SELECT \* FROM articles WHERE articleid=1)
 - POST http://localhost:8000/articles (same as INSERT INTO articles VALUES ...)
 
-and since we have views such as `homepage_articles`, they are also exposed in the similar way. For example:
+and since we have views such as `homepage_articles`, they are also exposed in similar ways. For example:
 
 - GET http://localhost:8000/homepage_articles (same as SELECT \* FROM homepage_articles)
 
@@ -173,7 +173,90 @@ and many more. You can do filtering, limits, and ordering all through these APIs
 
 Insomnia is a GUI tool to try out HTTP and REST requests and test their functionalities. We are going to use it to test some of the endpoints that PostgREST created.Download and Install Insomnia from the [official website](https://insomnia.rest/download/core/?)
 
-### Create your first GET request
+### Create a GET request
 
 Let's test the endpoint to list all articles. You can do that by creating a new GET request in Insomnia:
 [![list_articles.gif](https://s2.gifyu.com/images/list_articles.gif)](https://gifyu.com/image/VKHZ)
+
+### Create a POST request
+
+We can also create POST requests to modify the contents of the database. For example, we can create a POST request to add a new article in the following way:
+[![post_article.gif](https://s2.gifyu.com/images/post_article.gif)](https://gifyu.com/image/VKHJ)
+
+### Updating resources
+
+An author made a typo in the article with id 9. Let's fix that. We can update existing resources using PATCH request:
+
+[![patch_article.gif](https://s2.gifyu.com/images/patch_article.gif)](https://gifyu.com/image/VKKT)
+
+### Deleting resources
+
+Turns out that article had a copyright issue and we need to take it down. Let's issue a DELETE request and remove that article:
+[![delete_article.gif](https://s2.gifyu.com/images/delete_article.gif)](https://gifyu.com/image/VKKv)
+
+## Triggers and Stored Procedures
+When we were creating an article with the following data:
+
+```json
+{
+    "title": "Hello Universe",
+    "content": "Universe tried calling you but it wen't to voicemail",
+    "userid": 1,
+    "ispublished": true,
+    "createdat": "2021-02-02T15:20:26",
+    "updatedat": "2021-02-03T15:20:26"
+}
+```
+
+We were passing in `createdAt` and `updatedAt` fields ourselves. But these are timestamps that can be automatically calculated in the backend. So, let's fix that by using triggers and stored procedures. 
+
+First define functions (also called stored procedures) to generate timestamps:
+
+```sql
+CREATE OR REPLACE FUNCTION trigger_set_update_timestamp()
+RETURNS TRIGGER AS $$
+BEGIN
+  NEW.updatedAt = NOW();
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION trigger_set_insert_timestamp()
+RETURNS TRIGGER AS $$
+BEGIN
+  NEW.createdAt = NOW();
+  NEW.updatedAt = NOW();
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+```
+
+Now create triggers that will call these functions whenever an article is created or updated:
+
+```sql
+CREATE TRIGGER set_update_timestamp
+BEFORE UPDATE ON articles
+FOR EACH ROW
+EXECUTE PROCEDURE trigger_set_update_timestamp();
+
+
+CREATE TRIGGER set_insert_timestamp
+BEFORE INSERT ON articles
+FOR EACH ROW
+EXECUTE PROCEDURE trigger_set_insert_timestamp();
+```
+
+Now, all we have to do to create a new article is pass the following data:
+
+```json
+{
+    "title": "Hello Universe",
+    "content": "Universe tried calling you but it wen't to voicemail",
+    "userid": 1,
+    "ispublished": true,
+}
+```
+
+and PostgreSQL will take care of updating those timestamp values for us. In your projects, you should find similar use cases and implement at least one trigger that calls a stored procedure.
+
+### Stored Procedures as Derived Fields
