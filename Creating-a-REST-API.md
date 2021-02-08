@@ -298,7 +298,7 @@ Note that all stored procedures and functions are available through PostgREST at
 - https://restfulapi.net/
 - https://www.smashingmagazine.com/2018/01/understanding-using-rest-api/
 
-### PostgREST Views and Filters
+### PostgREST Docs
 
 - [Views and Filtering](https://postgrest.org/en/v7.0.0/api.html#)
 - [Limits and Pagination](https://postgrest.org/en/v7.0.0/api.html#limits-and-pagination)
