@@ -281,3 +281,16 @@ We can now access this through our API using:
 
 Note that all stored procedures and functions are available through PostgREST at URLs like: `http://localhost:8000/rpc/<function_name>`.
 
+## Assignment Submission
+
+- Create Insomnia requests for each API endpoints that you need for the app (queries and views)
+- Export the workspace and submit it on Canvas
+
+[![exportf66439a96455e201.gif](https://s2.gifyu.com/images/exportf66439a96455e201.gif)](https://gifyu.com/image/VKNg)
+
+## References
+
+- https://www.redhat.com/en/topics/api/what-are-application-programming-interfaces
+  https://www.freecodecamp.org/news/what-is-an-api-in-english-please-b880a3214a82/
+- https://restfulapi.net/
+- https://www.smashingmagazine.com/2018/01/understanding-using-rest-api/
