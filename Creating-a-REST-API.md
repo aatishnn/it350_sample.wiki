@@ -1,8 +1,10 @@
-# Creating a REST API
+# Creating a REST API - Part A
 
-## Background for the example
+## Background
 
 In this tutorial, we are going to create a REST API for a sample blogging platform. The ER diagram, relational model, and initial SQL statements are provided below. Go through this and understand the design before diving into the rest of the tutorial.
+
+> The next part builds upon this tutorial and adds authentication and authorization so don't worry about it right now.
 
 ### ER Diagram
 
@@ -10,11 +12,10 @@ In this tutorial, we are going to create a REST API for a sample blogging platfo
 
 ### Relational Model
 
-
 [![2021-02-08_08-37.png](https://s2.gifyu.com/images/2021-02-08_08-37.png)](https://gifyu.com/image/Vsg3)
 
-
 ### Create SQL statements
+
 And the following SQL query was used to create a database:
 
 ```sql
@@ -26,14 +27,14 @@ CREATE TABLE users (
    PRIMARY KEY (userId),
    UNIQUE (email)
 );
- 
+
 CREATE TABLE tags (
    tagId SERIAL,
    name VARCHAR(50) NOT NULL,
    PRIMARY KEY (tagId),
    UNIQUE (name)
 );
- 
+
 CREATE TABLE articles (
    articleId SERIAL,
    title VARCHAR(500) NOT NULL,
@@ -45,7 +46,7 @@ CREATE TABLE articles (
    PRIMARY KEY (articleId),
    FOREIGN KEY (userId) REFERENCES users(userId)
 );
- 
+
 CREATE TABLE is_tagged_with (
    articleId INT NOT NULL,
    tagId INT NOT NULL,
@@ -57,6 +58,7 @@ CREATE TABLE is_tagged_with (
 ```
 
 ## User Requirements
+
 We identified that this platform will need the following set of pages and functions:
 
 - Homepage
@@ -71,11 +73,42 @@ We identified that this platform will need the following set of pages and functi
 Apart from the public views, we also need an admin interface for authors to create articles and edit articles they have created. So we need the following features on the admin interface as well:
 
 - Admin Section
-  - Login / Signup as authors 
+  - Login / Signup as authors
   - CRUD (Create, Read, Update, Delete) articles
   - CRUD (Create, Read, Update, Delete) tags
   - Change published status of articles
   - Assign tags to articles
 
-## Testing API endpoints using Insomnia
-[![Peek-2021-02-08-08-29.gif](https://s2.gifyu.com/images/Peek-2021-02-08-08-29.gif)](https://gifyu.com/image/VsQc)
+## Identifying Queries and Views
+
+You did this last week. You looked through your requirements and identified types of queries and views that might be necessary for your app. For this example, we're going to use the following views:
+
+- Homepage
+  - List latest 10 articles sorted by createdAt date in descending order
+  ```sql
+  SELECT * FROM articles 
+  WHERE isPublished IS TRUE
+  ORDER BY createdAt DESC 
+  LIMIT 10;
+  ```
+  but wait, for the homepage, we do not require all the fields and the whole content of the articles. Bandwidth is not cheap so let's improve this view so it only returns required data. If we look at the prototype of the homepage below, we can see that we require 4 things: (1) title of the page, (2) First few lines of the content (3) Name of the author, and (4) Date it was posted.
+
+  [![2021-02-08_11-00.png](https://s2.gifyu.com/images/2021-02-08_11-00.png)](https://gifyu.com/image/VHdS)
+
+  So, our updated view will look something like:
+  ```sql
+  DROP VIEW IF EXISTS homepage_articles;
+  CREATE OR REPLACE VIEW homepage_articles AS
+      SELECT articleId, title, LEFT(content, 200) as "short_content"
+      FROM articles 
+      WHERE isPublished IS TRUE 
+      ORDER BY createdAt DESC 
+      LIMIT 10;
+  ```
+  
+- Article Detail Page
+  - Display a single article with all the details about it
+- List of Tag pages (think tag cloud)
+  - List all the tags and number of articles each tag is associated with
+- Tag Detail Page
+  - List all the articles that have that particular tag assigned to them
