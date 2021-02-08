@@ -57,13 +57,24 @@ CREATE TABLE is_tagged_with (
 ```
 
 ## User Requirements
-Homepage
-	List latest 10 articles sorted by createdAt date in descending order	
-	
-Article Detail Page
-Display the whole article together with other details such as when it was created, updated, the author, and list out all tags.
+We identified that this platform will need the following set of pages and functions:
 
-Admin Section
-CRUD articles
-CRUD tags
+- Homepage
+  - List latest 10 articles sorted by createdAt date in descending order
+- Article Detail Page
+  - Display a single article with all the details about it
+- List of Tag pages (think tag cloud)
+  - List all the tags and number of articles each tag is associated with
+- Tag Detail Page
+  - List all the articles that have that particular tag assigned to them
+
+Apart from the public views, we also need an admin interface for authors to create articles and edit articles they have created. So we need the following features on the admin interface as well:
+
+- Admin Section
+  - Login / Signup as authors 
+  - CRUD (Create, Read, Update, Delete) articles
+  - CRUD (Create, Read, Update, Delete) tags
+  - Change published status of articles
+  - Assign tags to articles
+
 
