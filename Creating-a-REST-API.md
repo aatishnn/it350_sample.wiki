@@ -211,7 +211,7 @@ When we were creating an article with the following data:
 
 We were passing in `createdAt` and `updatedAt` fields ourselves. But these are timestamps that can be automatically calculated in the backend. So, let's fix that by using triggers and stored procedures.
 
-First define functions (also called stored procedures) to generate timestamps:
+First define functions (or stored procedures) to generate timestamps:
 
 ```sql
 CREATE OR REPLACE FUNCTION trigger_set_update_timestamp()
@@ -267,5 +267,17 @@ Now, let's implement some backend logic. What if we need an API that takes in id
 Let's create a stored procedure first:
 
 ```sql
-
+CREATE OR REPLACE FUNCTION publish(id integer)
+RETURNS BOOLEAN AS $$
+BEGIN
+  UPDATE articles SET isPublished = TRUE WHERE articleId = id;
+  RETURN TRUE;
+END;
+$$ LANGUAGE plpgsql;
 ```
+
+We can now access this through our API using:
+[![publish.gif](https://s2.gifyu.com/images/publish.gif)](https://gifyu.com/image/VKNd)
+
+Note that all stored procedures and functions are available through PostgREST at URLs like: `http://localhost:8000/rpc/<function_name>`.
+
