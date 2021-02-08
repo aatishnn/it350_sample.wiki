@@ -291,7 +291,17 @@ Note that all stored procedures and functions are available through PostgREST at
 
 ## References
 
+### APIs and REST
+
 - https://www.redhat.com/en/topics/api/what-are-application-programming-interfaces
   https://www.freecodecamp.org/news/what-is-an-api-in-english-please-b880a3214a82/
 - https://restfulapi.net/
 - https://www.smashingmagazine.com/2018/01/understanding-using-rest-api/
+
+### PostgREST Views and Filters
+
+- [Views and Filtering](https://postgrest.org/en/v7.0.0/api.html#)
+- [Limits and Pagination](https://postgrest.org/en/v7.0.0/api.html#limits-and-pagination)
+- [Ordering](https://postgrest.org/en/v7.0.0/api.html#ordering)
+- [Joins](https://postgrest.org/en/v7.0.0/api.html#resource-embedding)
+- [Custom Queries](https://postgrest.org/en/v7.0.0/api.html#custom-queries)
