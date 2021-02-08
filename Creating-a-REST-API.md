@@ -30,7 +30,7 @@ CREATE TABLE users (
 
 CREATE TABLE tags (
    tagId SERIAL,
-   name VARCHAR(50) NOT NULL,
+   name VARCHAR(50) NOT NULL CHECK (name NOT IN ('badword1', 'badword2', 'badword3')),
    PRIMARY KEY (tagId),
    UNIQUE (name)
 );
