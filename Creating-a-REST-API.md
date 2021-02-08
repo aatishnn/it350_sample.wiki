@@ -195,20 +195,21 @@ Turns out that article had a copyright issue and we need to take it down. Let's 
 [![delete_article.gif](https://s2.gifyu.com/images/delete_article.gif)](https://gifyu.com/image/VKKv)
 
 ## Triggers and Stored Procedures
+
 When we were creating an article with the following data:
 
 ```json
 {
-    "title": "Hello Universe",
-    "content": "Universe tried calling you but it wen't to voicemail",
-    "userid": 1,
-    "ispublished": true,
-    "createdat": "2021-02-02T15:20:26",
-    "updatedat": "2021-02-03T15:20:26"
+  "title": "Hello Universe",
+  "content": "Universe tried calling you but it wen't to voicemail",
+  "userid": 1,
+  "ispublished": true,
+  "createdat": "2021-02-02T15:20:26",
+  "updatedat": "2021-02-03T15:20:26"
 }
 ```
 
-We were passing in `createdAt` and `updatedAt` fields ourselves. But these are timestamps that can be automatically calculated in the backend. So, let's fix that by using triggers and stored procedures. 
+We were passing in `createdAt` and `updatedAt` fields ourselves. But these are timestamps that can be automatically calculated in the backend. So, let's fix that by using triggers and stored procedures.
 
 First define functions (also called stored procedures) to generate timestamps:
 
@@ -250,13 +251,21 @@ Now, all we have to do to create a new article is pass the following data:
 
 ```json
 {
-    "title": "Hello Universe",
-    "content": "Universe tried calling you but it wen't to voicemail",
-    "userid": 1,
-    "ispublished": true,
+  "title": "Hello Universe",
+  "content": "Universe tried calling you but it wen't to voicemail",
+  "userid": 1,
+  "ispublished": true
 }
 ```
 
 and PostgreSQL will take care of updating those timestamp values for us. In your projects, you should find similar use cases and implement at least one trigger that calls a stored procedure.
 
-### Stored Procedures as Derived Fields
+### Stored Procedures as API endpoints
+
+Now, let's implement some backend logic. What if we need an API that takes in id of the article and publishes it (i.e. set isPublished to true). We can implement that using stored procedures and expose it through PostgREST.
+
+Let's create a stored procedure first:
+
+```sql
+
+```
