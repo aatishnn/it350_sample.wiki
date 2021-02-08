@@ -84,31 +84,96 @@ Apart from the public views, we also need an admin interface for authors to crea
 You did this last week. You looked through your requirements and identified types of queries and views that might be necessary for your app. For this example, we're going to use the following views:
 
 - Homepage
+
   - List latest 10 articles sorted by createdAt date in descending order
+
   ```sql
-  SELECT * FROM articles 
+  SELECT * FROM articles
   WHERE isPublished IS TRUE
-  ORDER BY createdAt DESC 
+  ORDER BY createdAt DESC
   LIMIT 10;
   ```
+
   but wait, for the homepage, we do not require all the fields and the whole content of the articles. Bandwidth is not cheap so let's improve this view so it only returns required data. If we look at the prototype of the homepage below, we can see that we require 4 things: (1) title of the page, (2) First few lines of the content (3) Name of the author, and (4) Date it was posted.
 
   [![2021-02-08_11-00.png](https://s2.gifyu.com/images/2021-02-08_11-00.png)](https://gifyu.com/image/VHdS)
 
   So, our updated view will look something like:
+
   ```sql
   DROP VIEW IF EXISTS homepage_articles;
   CREATE OR REPLACE VIEW homepage_articles AS
       SELECT articleId, title, LEFT(content, 200) as "short_content"
-      FROM articles 
-      WHERE isPublished IS TRUE 
-      ORDER BY createdAt DESC 
+      FROM articles
+      WHERE isPublished IS TRUE
+      ORDER BY createdAt DESC
       LIMIT 10;
   ```
-  
+
 - Article Detail Page
-  - Display a single article with all the details about it
-- List of Tag pages (think tag cloud)
-  - List all the tags and number of articles each tag is associated with
-- Tag Detail Page
-  - List all the articles that have that particular tag assigned to them
+  - Display a single article with all the details about it. We do not require a dedicated view for this as this is pretty simple with standard SQL statements.
+  ```sql
+  SELECT * from articles WHERE id=1;
+  ```
+  Similarly, we can identify queries and views for other requirements in this same fashion.
+
+## Creating a REST API with PostgREST
+
+Now that we have the database together with views, let's use PostgREST to create a REST API on top of it.
+
+### Download and Install PostgREST inside your group VM
+
+```sh
+wget https://github.com/PostgREST/postgrest/releases/download/v7.0.1/postgrest-v7.0.1-linux-x64-static.tar.xz
+tar xf postgrest-v7.0.1-linux-x64-static.tar.xz
+mv postgrest /bin/
+chmod +x /bin/postgrest
+```
+
+### Create a PostgREST configuration file
+
+Create a file named `postgrest.conf` with the following contents:
+
+```yaml
+db-uri = "postgres://<username>:<password>@127.0.0.1/<dbname>"
+db-schema = "public"
+db-anon-role = "<username>"
+server-port=8000
+```
+
+Replace `<username>` and `<password>` with the credentials you used to connect through PgAdmin. Also replace `<dbname>` with your database name.
+
+### Start the API Server
+
+You can now start the API using the following command from the directory where you created the `postgrest.conf` file:
+
+```sh
+postgrest ./postrest.conf
+```
+
+Your REST API should be running at http://localhost:8000 .
+
+### How does PostgREST generate API URLs?
+
+- If you have a table named `xyz`, it is available as a RESTful API at `http://localhost:8000/xyz`. For example, we have a table named `articles`, we get the following auto-generated APIs:
+
+- GET http://localhost:8000/articles (same as SELECT \* FROM articles)
+- GET http://localhost:8000/articles?id=eq.1 (same as SELECT \* FROM articles WHERE id=1)
+- POST http://localhost:8000/articles (same as INSERT INTO articles VALUES ...)
+
+and since we have views such as `homepage_articles`, they are also exposed in the similar way. For example:
+
+- GET http://localhost:8000/homepage_articles (same as SELECT \* FROM homepage_articles)
+
+and many more. You can do filtering, limits, and ordering all through these APIs. Refer to the [PostgREST docs](https://postgrest.org/en/v7.0.0/api.html) for more examples.
+
+## Testing your API
+
+### Using Insomnia
+
+Insomnia is a GUI tool to try out HTTP and REST requests and test their functionalities. We are going to use it to test some of the endpoints that PostgREST created.Download and Install Insomnia from the [official website](https://insomnia.rest/download/core/?)
+
+### Create your first GET request
+
+Let's test the endpoint to list all articles. You can do that by creating a new GET request in Insomnia:
+[![list_articles.gif](https://s2.gifyu.com/images/list_articles.gif)](https://gifyu.com/image/VKHZ)
