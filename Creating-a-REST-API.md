@@ -285,6 +285,7 @@ Note that all stored procedures and functions are available through PostgREST at
 
 - Create Insomnia requests for each API endpoints that you need for the app (queries and views)
 - Export the workspace and submit it on Canvas
+- Create a simple text file and put all the new triggers and stored prodecures that you have created in it. Upload it on Canvas as well. You should have at least one trigger and a stored procedure for your project.
 
 [![exportf66439a96455e201.gif](https://s2.gifyu.com/images/exportf66439a96455e201.gif)](https://gifyu.com/image/VKNg)
 
