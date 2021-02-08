@@ -77,4 +77,5 @@ Apart from the public views, we also need an admin interface for authors to crea
   - Change published status of articles
   - Assign tags to articles
 
-
+## Testing API endpoints using Insomnia
+[![Peek-2021-02-08-08-29.gif](https://s2.gifyu.com/images/Peek-2021-02-08-08-29.gif)](https://gifyu.com/image/VsQc)
