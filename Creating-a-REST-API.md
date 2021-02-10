@@ -151,7 +151,7 @@ You can now start the API using the following command from the directory where y
 postgrest ./postrest.conf
 ```
 
-Your REST API should be running at http://localhost:8000 .
+Your REST API should be running at http://localhost:8000 . If you are running this on a server and want to access it from a different machine, replace `localhost` with the IP address of the server.
 
 ### How does PostgREST generate API URLs?
 
