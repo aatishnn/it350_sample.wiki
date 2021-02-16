@@ -14,7 +14,17 @@ In Insomnia, you can pass additional request headers using the Headers tab and s
 
 > Look at all the HTTP headers that your browser sents when it makes a web request: http://gethttp.info/
 
-## Authentication vs Authorization
+## Authentication and Authorization
+In this section:
+
+- Create two roles: non-authenticated users and authenticated users
+- Non-authenticated users will be able to view all the tables
+- Authenticated users will be able to view and modify all the tables
+
+Although different projects have specific needs regarding who can view and edit what, this rule is generally applicable to all projects in this class so each group is expected to implement at least this level of authentication and authorization.
+
+Let's start by creating these two roles and grant permissions:
+
 
 ```sql
 
@@ -37,7 +47,9 @@ Then, edit `postgrest.conf` file and change `db-anon-role` to `authenticator` as
 db-anon-role = "authenticator"
 ```
 
-After doing this, restart `postgrest` and try running some of your Insomnia requests again. GET requests should work but requests which modify the tables such as POST, PUT, or DELETE should fail with `permission denied for table tablename`. This means PostgREST is switching to `anonymous` role because our request does not have any authentication parameters.
+What this does is that `postgrest` initially starts by being an `authenticator` role and depending on whether the requests are authenticated or not, switches to different roles.
+
+After doing this, restart `postgrest` and try running some of your Insomnia requests again. GET requests should work but requests which modify the tables such as POST, PUT, or DELETE should fail with `permission denied for table tablename`. This means PostgREST is switching to `anonymous` role because our request did not have any authentication parameters. In the next section, we're going to implement that.
 
 ### Authentication in API requests
 
@@ -216,7 +228,7 @@ In `login` and `register` functions, we are storing and checking against plainte
 
 ## Row Level Security - Implementation Not Required
 
-In the implementation above, any `admins` can edit articles for any of the users. So, what if we wanted to allow only the owners of the articles to take actions on it. We can do something like this:
+In the implementation above, any `admins` can edit articles for any of the users. So, what if we wanted to allow only the owners of the articles to take actions on it? We can do something like this:
 
 ```sql
 ALTER TABLE articles ENABLE ROW LEVEL SECURITY;
