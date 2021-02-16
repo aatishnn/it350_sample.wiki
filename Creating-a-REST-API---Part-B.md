@@ -220,6 +220,7 @@ You can verify this token by pasting it on the left-hand side of `https://jwt.io
 
 [![jwt.png](https://s2.gifyu.com/images/jwt.png)](https://gifyu.com/image/VZcm)
 
+
 ## Extra Credit - Hashing Passwords
 
 In `login` and `register` functions, we are storing and checking against plaintext passwords. Modify these functions to use the `pgcrypto` extension to hash the password before saving and check against the hashed password. See an example [here](http://www.davejsaunders.com/2016/11/10/user-authentication-with-postgres.html).
