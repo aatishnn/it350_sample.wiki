@@ -8,7 +8,7 @@ In an HTTP request, you can send request data as a body of the request. Apart fr
 
 Similarly, the response from the server can also include headers which are called response headers. For example, a cache header like `Cache-Control: max-age=3600` in the response instructs clients to not cache the response for more than 3600 seconds.
 
-In Insomnia, you can pass additional request headers using the Headers tab and see the response headers in the Header tab of the response. Later in this tutorial, we will be using a request header called `Bearer` to pass in authentication tokens.
+In Insomnia, you can pass additional request headers using the Headers tab and see the response headers in the Header tab of the response. Later in this tutorial, we will be using a request header called `Authorization` to pass in authentication tokens.
 
 [![headers_.png](https://s2.gifyu.com/images/headers_.png)](https://gifyu.com/image/VZwY)
 
@@ -46,15 +46,15 @@ Authentication can be implemented in API requests in lots of different ways. Tok
 ```
 POST /articles
 Headers
-  Bearer: 12345
+  Authorization: Bearer 12345
 Body
   title: "New Post Title"
   description: ""
 ```
 
-So the backend server can look at the HTTP header with key `Bearer` and verify that token.
+So the backend server can look at the HTTP header with key `Authorization` and verify that token.
 
-> Note that `Bearer` is just a common name for token values in HTTP headers and could be anything as long as backend knows the name of the HTTP header to grab tokens from.
+> Note that `Bearer` is just a common name for token values in HTTP headers and could be anything as long as backend knows how to grab tokens.
 
 Tokens can be verified in many ways. You could store tokens in a separate table and check against it. An alternative way is to use JWT tokens which are based on cryptographic functions and can be verified without having to store it in the database. PostgREST supports JWT tokens out of the box so we are going to use that.
 
@@ -69,7 +69,7 @@ app.settings.jwt_secret = "reallyreallyreallyreallyverysafe123"
 
 Replace them with something random. Both of these secrets should have the same value. Parameter `jwt-secret` is used by PostgREST to validate incoming requests with JWT tokens. The parameter `app.settings.jwt_secret` allows us to use the secret inside our custom queries which we are going to use later to create endpoints for logging in and registration.
 
-With this in place, restart the PostgREST server. Now, any request with `Bearer: <token>` header will be validated. Let's try that by creating a JWT token manually and passing it along with our POST request:
+With this in place, restart the PostgREST server. Now, any request with `Authorization: Bearer <token>` header will be validated. Let's try that by creating a JWT token manually and passing it along with our POST request:
 
 - Go to https://jwt.io/
 - On the right-hand side, replace payload with `{"role": "admins"}`, and set _your_ secret key in the secret key box. The left-hand side should give you a JWT token.
@@ -97,7 +97,7 @@ Until now, we manually created a JWT token and passed it in the request. But in 
 - An endpoint (say `/login`) is POSTed with the provided username and password. The backend server generates a JWT token after validating username/password and passes it back to the client
 - In subsequent requests, client uses this JWT token that it got back from the server and passes it as `Authorization` header in those requests.
 
-To implement this in PostgREST, we are going to create two functions `login` and `register`. First, start by creating some functions we need to generate JWT tokens:
+To implement this in PostgREST, we are going to create two functions `login` and `register`. First, start by creating some helper functions we need to generate JWT tokens:
 
 ```sql
 -- Setup JWT generation
@@ -206,7 +206,7 @@ Login should also work now. With valid credentials, it should return back a JWT 
 
 [![loginbb0cab2897c1aef0.gif](https://s2.gifyu.com/images/loginbb0cab2897c1aef0.gif)](https://gifyu.com/image/VZWO)
 
-You can verify this token by pasting it on the left-hand side of `https://jwt.io` and using the same secret in the secret box. 
+You can verify this token by pasting it on the left-hand side of `https://jwt.io` and using the same secret in the secret box.
 [![jwt.png](https://s2.gifyu.com/images/jwt.png)](https://gifyu.com/image/VZcm)
 
 ## RLS
