@@ -1,6 +1,4 @@
-# Creating a REST API - Part 2
-
-In Part 1, we created a REST API for a blogging site using Postgres and PostgREST. In this part, we're going to implement some authentication endpoints and add authorization rules.
+In Part A, we created a REST API for a blogging site using Postgres and PostgREST. In this part, we're going to implement some authentication endpoints and add authorization rules.
 
 ## Primer: What are HTTP Headers?
 
