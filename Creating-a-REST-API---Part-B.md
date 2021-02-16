@@ -236,6 +236,8 @@ CREATE POLICY articles_policy ON articles
     WITH CHECK (author_id = current_setting('request.jwt.claim.user_id')::INTEGER) --- write policy (only allow users with author_id same as the one in the row to edit it)
 ```
 
+Implement Row-level Security in your project for at least one table to get extra credits.
+
 # Did you mess up roles?
 
 > Backup your database before using these commands.
