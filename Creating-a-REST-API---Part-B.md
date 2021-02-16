@@ -14,7 +14,7 @@ In Insomnia, you can pass additional request headers using the Headers tab and s
 
 ## Authentication and Authorization
 
-In this section:
+In this section, we will:
 
 - Create two roles: non-authenticated users and authenticated users
 - Non-authenticated users will be able to view all the tables
