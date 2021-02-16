@@ -208,39 +208,42 @@ Login should also work now. With valid credentials, it should return back a JWT 
 
 You can verify this token by pasting it on the left-hand side of `https://jwt.io` and using the same secret in the secret box.
 
-
 [![jwt.png](https://s2.gifyu.com/images/jwt.png)](https://gifyu.com/image/VZcm)
 
-## RLS
+## Extra Credit - Hashing Passwords
+
+In `login` and `register` functions, we are storing and checking against plaintext passwords. Modify these functions to use the `pgcrypto` extension to hash the password before saving and check against the hashed password. See an example [here](http://www.davejsaunders.com/2016/11/10/user-authentication-with-postgres.html).
+
+## Row Level Security - Implementation Not Required
+
+In the implementation above, any `admins` can edit articles for any of the users. So, what if we wanted to allow only the owners of the articles to take actions on it. We can do something like this:
 
 ```sql
-
-GRANT SELECT ON TABLE articles TO anonymous;
-GRANT SELECT ON TABLE tags TO anonymous;
-GRANT SELECT ON TABLE is_tagged_with TO anonymous;
-GRANT SELECT ON TABLE users TO anonymous;
-
-GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE articles TO admins;
-GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE tags TO admins;
-GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE is_tagged_with TO admins;
-GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE users TO admins;
-GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO admins;
+ALTER TABLE articles ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS articles_policy ON articles;
+CREATE POLICY articles_policy ON articles
+    USING TRUE --- read policy (allow everyone to select articles)
+    WITH CHECK (author_id = current_setting('request.jwt.claim.user_id')::INTEGER) --- write policy (only allow users with author_id same as the one in the row to edit it)
 ```
 
-# Removing roles
+# Did you mess up roles?
 
-REASSIGN OWNED BY anonymous, authors TO drtb;
+> Backup your database before using these commands.
+
+```sql
+REASSIGN OWNED BY anonymous, admins TO <superuser_name_same_as_one_you_used_for_postgrest>;
 DROP OWNED BY anonymous;
-DROP OWNED BY authors;
+DROP OWNED BY admins;
 DROP ROLE anonymous;
-DROP ROLE authors;
+DROP ROLE admins;
 
 REVOKE ALL PRIVILEGES ON ALL TABLES IN SCHEMA public FROM anonymous;
 REVOKE ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public FROM anonymous;
 REVOKE ALL PRIVILEGES ON ALL FUNCTIONS IN SCHEMA public FROM anonymous;
 
-REVOKE ALL PRIVILEGES ON ALL TABLES IN SCHEMA public FROM authors;
-REVOKE ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public FROM authors;
-REVOKE ALL PRIVILEGES ON ALL FUNCTIONS IN SCHEMA public FROM authors;
+REVOKE ALL PRIVILEGES ON ALL TABLES IN SCHEMA public FROM admins;
+REVOKE ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public FROM admins;
+REVOKE ALL PRIVILEGES ON ALL FUNCTIONS IN SCHEMA public FROM admins;
+```
 
 # Running it as a daemon
