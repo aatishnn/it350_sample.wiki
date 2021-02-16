@@ -97,7 +97,7 @@ So, how did it work?
 - Insomnia passed the token in the HTTP request
 - PostgREST saw that token and tried validating it with the JWT secret that we set in `postgrest.conf` file
 - PostgREST found out that the token is valid. So, it looked for `role` value inside the token and switched the database role to `admins` for this request.
-- With the switch to the database role `admins`, database-level rules kicked in and we got access to read and write to all the tables that `admins` role have had access to.
+- With the switch to the database role `admins`, database-level rules kicked in and we got access to read and write to all the tables that `admins` role had access to.
 
 ## Creating Login and Register Endpoints
 
@@ -224,7 +224,7 @@ You can verify this token by pasting it on the left-hand side of `https://jwt.io
 
 In `login` and `register` functions, we are storing and checking against plaintext passwords. Modify these functions to use the `pgcrypto` extension to hash the password before saving and check against the hashed password. See an example [here](http://www.davejsaunders.com/2016/11/10/user-authentication-with-postgres.html).
 
-## Row Level Security - Implementation Not Required
+## 2x Extra Credit - Row Level Security
 
 In the implementation above, any `admins` can edit articles for any of the users. So, what if we wanted to allow only the owners of the articles to take actions on it? We can do something like this:
 
