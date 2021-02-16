@@ -15,6 +15,7 @@ In Insomnia, you can pass additional request headers using the Headers tab and s
 > Look at all the HTTP headers that your browser sents when it makes a web request: http://gethttp.info/
 
 ## Authentication and Authorization
+
 In this section:
 
 - Create two roles: non-authenticated users and authenticated users
@@ -24,7 +25,6 @@ In this section:
 Although different projects have specific needs regarding who can view and edit what, this rule is generally applicable to all projects in this class so each group is expected to implement at least this level of authentication and authorization.
 
 Let's start by creating these two roles and grant permissions:
-
 
 ```sql
 
@@ -257,5 +257,3 @@ REVOKE ALL PRIVILEGES ON ALL TABLES IN SCHEMA public FROM admins;
 REVOKE ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public FROM admins;
 REVOKE ALL PRIVILEGES ON ALL FUNCTIONS IN SCHEMA public FROM admins;
 ```
-
-# Running it as a daemon
