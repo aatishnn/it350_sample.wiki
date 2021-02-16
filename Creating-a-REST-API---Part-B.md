@@ -220,6 +220,7 @@ You can verify this token by pasting it on the left-hand side of `https://jwt.io
 
 [![jwt.png](https://s2.gifyu.com/images/jwt.png)](https://gifyu.com/image/VZcm)
 
+And you're done!
 
 ## Extra Credit - Hashing Passwords
 
@@ -238,6 +239,12 @@ CREATE POLICY articles_policy ON articles
 ```
 
 Implement Row-level Security in your project for at least one table to get extra credits.
+
+# Assignment Submission
+
+- Submit the export of your Insomnia workspace again
+- Submit a txt file containing your modified login and signup functions adapted to your database.
+- To get extra credits for Row Level Security, also include your SQL statements you used for that
 
 # Did you mess up roles?
 
@@ -258,3 +265,18 @@ REVOKE ALL PRIVILEGES ON ALL TABLES IN SCHEMA public FROM admins;
 REVOKE ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public FROM admins;
 REVOKE ALL PRIVILEGES ON ALL FUNCTIONS IN SCHEMA public FROM admins;
 ```
+
+# Running PostgREST as a daemon
+
+When you run commands through a SSH connection, they are killed once you disconnect. To ensure they keep running even after you disconnect, you can run them in a persistent terminal mangagers like tmux:
+
+- Connect to the server via SSH
+- Run `tmux`
+- Now, run your commands like `postgrest`
+
+Now, you can disconnect but the commands that you ran will continue running. If you want to get to that running terminal again:
+
+- Connect to the server via SSH
+- Run `tmux attach`
+
+A better but a more complex alternative is to run it as a system process but it is out of scope of this class.
