@@ -1,4 +1,4 @@
-# Creating a REST API - Part A
+# Creating a REST API - Part 2
 
 In Part 1, we created a REST API for a blogging site using Postgres and PostgREST. In this part, we're going to implement some authentication endpoints and add authorization rules.
 
@@ -207,6 +207,8 @@ Login should also work now. With valid credentials, it should return back a JWT 
 [![loginbb0cab2897c1aef0.gif](https://s2.gifyu.com/images/loginbb0cab2897c1aef0.gif)](https://gifyu.com/image/VZWO)
 
 You can verify this token by pasting it on the left-hand side of `https://jwt.io` and using the same secret in the secret box.
+
+
 [![jwt.png](https://s2.gifyu.com/images/jwt.png)](https://gifyu.com/image/VZcm)
 
 ## RLS
