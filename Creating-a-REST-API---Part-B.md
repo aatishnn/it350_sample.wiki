@@ -1,4 +1,6 @@
-In Part A, we created a REST API for a blogging site using Postgres and PostgREST. In this part, we're going to implement some authentication endpoints and add authorization rules.
+# Creating a REST API - Part 2
+
+In Part 1, we created a REST API for a blogging site using Postgres and PostgREST. In this part, we're going to implement some authentication endpoints and add authorization rules.
 
 ## Primer: What are HTTP Headers?
 
@@ -97,7 +99,7 @@ So, how did it work?
 - Insomnia passed the token in the HTTP request
 - PostgREST saw that token and tried validating it with the JWT secret that we set in `postgrest.conf` file
 - PostgREST found out that the token is valid. So, it looked for `role` value inside the token and switched the database role to `admins` for this request.
-- With the switch to the database role `admins`, database-level rules kicked in and we got access to read and write to all the tables that `admins` roles had access to.
+- With the switch to the database role `admins`, database-level rules kicked in and we got access to read and write to all the tables that `admins` role have had access to.
 
 ## Creating Login and Register Endpoints
 
