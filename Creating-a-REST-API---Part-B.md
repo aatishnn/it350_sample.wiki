@@ -39,10 +39,10 @@ GRANT ALL PRIVILEGES ON ALL FUNCTIONS IN SCHEMA public TO admins;
 
 ```
 
-Then, edit `postgrest.conf` file and change `db-anon-role` to `authenticator` as following:
+Then, edit `postgrest.conf` file and change `db-anon-role` to `anonymous` as following:
 
 ```
-db-anon-role = "authenticator"
+db-anon-role = "anonymous"
 ```
 
 What this does is that `postgrest` initially starts by being an `authenticator` role and depending on whether the requests are authenticated or not, switches to different roles.
