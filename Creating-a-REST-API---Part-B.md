@@ -280,3 +280,8 @@ Now, you can disconnect but the commands that you ran will continue running. If 
 - Run `tmux attach`
 
 A better but a more complex alternative is to run it as a system process but it is out of scope of this class.
+
+# Auditing for SQL Injections
+```bash
+python sqlmap.py -u 'http://localhost:8000/articles?articleid=eq.*' --dbms=PostgreSQL --level=5 --risk=3 -f --banner --dbs -v 1
+```
